@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gamerkie.com"),
+  metadataBase: new URL("https://kielabs.github.io/Two-Players-Games"),
   title: "Gamerkie — 50 free two-player games",
   description:
     "Play 50 free two-player game modes on Gamerkie. Challenge a friend locally or practice against AI.",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Gamerkie — 50 free two-player games",
     description: "Pick a game. Challenge a friend or take on the AI.",
-    url: "https://gamerkie.com",
+    url: "https://kielabs.github.io/Two-Players-Games/",
     type: "website",
   },
 };

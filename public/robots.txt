@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gamerkie.com/sitemap.xml
+Sitemap: https://kielabs.github.io/Two-Players-Games/sitemap.xml

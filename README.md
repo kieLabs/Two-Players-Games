@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000). Use the game filters or sea
 
 ## Deploy to GitHub Pages
 
-The `main` branch workflow builds and deploys the static export to GitHub Pages. Enable **Settings → Pages → Build and deployment → GitHub Actions** for the repository. The custom domain is set to `gamerkie.com`; configure the domain's DNS for GitHub Pages and allow DNS/HTTPS provisioning to complete before the domain serves the site.
+The `main` branch workflow builds and deploys the static export to [GitHub Pages](https://kielabs.github.io/Two-Players-Games/). The custom domain `gamerkie.com` is prepared in the exported files but is not attached yet; set it under **Settings → Pages → Custom domain** and configure its DNS if you want to use it instead.
 
 ## Included game modes
 
