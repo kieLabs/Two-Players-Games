@@ -236,4 +236,20 @@ a{color:inherit;text-decoration:none}
  .arena-controls{min-height:83px;grid-template-columns:1fr 1.1fr 1fr;gap:3px;padding:5px 0}.controls-player{flex-direction:column;align-items:center;gap:3px}.controls-player>span{text-align:center;font-size:5px}.controls-player small{font-size:5px}.touch-pad{gap:2px}.touch-pad>div{gap:2px}.touch-pad button{width:24px;height:19px;border-radius:4px;font-size:10px}.arena-control-help{gap:4px;font-size:6px}.arena-control-help span:last-of-type{display:none}.arena-control-help button{font-size:6px}.arena-footer{height:19px;font-size:5px}.arena-footer span:nth-child(2){display:none}
 }
 @media(max-width:370px){.view-2-2,.view-3-3{grid-template-columns:1fr 1fr}.game-cover{height:98px}.game-card h3{font-size:10px}.hero-copy h1{font-size:47px}.hero-foot-mark{display:none}.arena-controls{grid-template-columns:.9fr 1.2fr .9fr}.touch-pad button{width:21px}.arena-control-help span:first-child{font-size:5px}}
+.skyline-runner{position:absolute;inset:0;overflow:hidden;background:#182a32;touch-action:none}
+.skyline-canvas{display:block;width:100%;height:100%;touch-action:none}
+.skyline-hud{position:absolute;z-index:2;top:14px;left:50%;display:flex;align-items:center;gap:8px;transform:translateX(-50%);pointer-events:none}
+.skyline-hud span{display:grid;gap:3px;min-width:76px;padding:8px 11px;background:#10232bd9;border:1px solid #ffffff38;border-radius:8px;backdrop-filter:blur(8px);text-align:center}
+.skyline-hud small,.skyline-kicker{font:600 7px var(--mono);letter-spacing:1px;color:#c2d5d3}
+.skyline-hud b{font-size:14px;color:#fff4d7}
+.skyline-hud .skyline-power{display:block;min-width:auto;color:#a8e8ff;font-size:10px}
+.skyline-start{position:absolute;left:50%;top:52%;width:min(440px,calc(100% - 32px));padding:25px 28px;transform:translate(-50%,-50%);border:1px solid #ffffff4a;border-radius:15px;background:#10252ce8;box-shadow:0 22px 65px #06141c88;text-align:center;backdrop-filter:blur(12px)}
+.skyline-start h2{margin:11px 0 8px;font-size:clamp(25px,4vw,36px);letter-spacing:-1.6px}
+.skyline-start h2 span{color:#ffd27c}
+.skyline-start p{margin:0 auto 17px;max-width:350px;color:#c0d0ce;font-size:11px;line-height:1.7}
+.skyline-start button{border:1px solid #ffdfa2;border-radius:7px;padding:11px 17px;background:linear-gradient(135deg,#ffe3a2,#f4a45e);color:#2c241d;font-size:11px;font-weight:850}
+.skyline-start button span{padding-left:12px}
+.skyline-start>small{display:block;margin-top:13px;color:#b5cbc7;font:8px var(--mono)}
+.skyline-model-link{display:inline-block;margin-top:12px;color:#a7e7d2;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.skyline-hud{top:8px;gap:4px}.skyline-hud span{min-width:62px;padding:7px 8px}.skyline-hud small{font-size:6px}.skyline-hud b{font-size:12px}.skyline-start{padding:21px 17px}.skyline-start p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

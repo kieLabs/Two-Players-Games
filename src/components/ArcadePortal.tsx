@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ArcadeArena, { type Control, type Move } from "../games/ArcadeArena";
+import SkylineRunner from "../games/SkylineRunner";
 import { CATEGORIES, GAMES, type Game } from "../games/catalog";
 import TabletopArena from "../games/TabletopArena";
 
@@ -12,7 +13,7 @@ type GameMode = "AI" | "Local";
 type Difficulty = "Easy" | "Medium" | "Hard";
 const BASE_PATH = "/Two-Players-Games";
 
-const isBoard = (id: number) => id >= 38;
+const isBoard = (id: number) => id >= 38 && id < 51;
 
 function useSound() {
   const context = useRef<AudioContext | null>(null);
@@ -109,6 +110,7 @@ export default function ArcadePortal() {
 
   const launch = (game: Game) => {
     setActive(game); setResult(""); setScore([0, 0]); setTurn(1); setMove(null); setActionVersion(0);
+    setRoundKey((value) => value + 1);
     setPlayed((current) => { const next = current + 1; try { localStorage.setItem("gamerkie-play-count", String(next)); } catch (error) { console.warn("Play stats could not be saved.", error); } return next; });
     sound(!muted, "start");
   };
@@ -150,13 +152,13 @@ export default function ArcadePortal() {
     </header>
 
     <section className="hero-section" id="home">
-      <div className="hero-copy"><span className="eyebrow"><i /> GAMERKIE PRESENTS · 50 ORIGINAL TWO-PLAYER GAMES</span><h1>Two Players.<br /><span>One more round.</span></h1><p>Emerald-lit arenas, quick-fire duels and clever tabletop battles. Play side by side or put your strategy to the test against AI.</p><div className="hero-cta-row"><a href="#games" className="primary-button">Explore all games <span>↓</span></a><span className="hero-note">Free to play · Mobile & desktop</span></div><div className="hero-mini-stats"><span><b>50</b> ORIGINAL GAMES</span><span><b>2</b> PLAY STYLES</span><span><b>{played}</b> MATCHES STARTED</span></div></div>
-      <div className="hero-visual" aria-hidden="true"><div className="hero-rings" /><div className="hero-board"><div className="board-label"><span>GAMERKIE PRESENT</span><span className="arena-live">● LIVE ARENA</span></div><div className="hero-board-grid"><span>×</span><span>◉</span><span>✦</span><span>◈</span><span>●</span><span>◇</span><span>✦</span><span>◉</span><span>×</span></div><div className="hero-board-foot"><span>PLAYER 01</span><b>READY TO PLAY ↗</b></div></div><span className="float-badge badge-top">✦ &nbsp;50 UNIQUE GAMES</span><span className="float-badge badge-bottom">P1 <i>VS</i> P2</span></div>
+      <div className="hero-copy"><span className="eyebrow"><i /> GAMERKIE PRESENTS · {GAMES.length} ORIGINAL GAMES</span><h1>Two Players.<br /><span>One more round.</span></h1><p>Emerald-lit arenas, quick-fire duels and clever tabletop battles. Play side by side or put your strategy to the test against AI.</p><div className="hero-cta-row"><a href="#games" className="primary-button">Explore all games <span>↓</span></a><span className="hero-note">Free to play · Mobile & desktop</span></div><div className="hero-mini-stats"><span><b>{GAMES.length}</b> ORIGINAL GAMES</span><span><b>2</b> PLAY STYLES</span><span><b>{played}</b> MATCHES STARTED</span></div></div>
+      <div className="hero-visual" aria-hidden="true"><div className="hero-rings" /><div className="hero-board"><div className="board-label"><span>GAMERKIE PRESENT</span><span className="arena-live">● LIVE ARENA</span></div><div className="hero-board-grid"><span>×</span><span>◉</span><span>✦</span><span>◈</span><span>●</span><span>◇</span><span>✦</span><span>◉</span><span>×</span></div><div className="hero-board-foot"><span>PLAYER 01</span><b>READY TO PLAY ↗</b></div></div><span className="float-badge badge-top">✦ &nbsp;{GAMES.length} UNIQUE GAMES</span><span className="float-badge badge-bottom">P1 <i>VS</i> P2</span></div>
       <div className="hero-foot"><span>01 — PICK A GAME</span><span>02 — CHOOSE YOUR RIVAL</span><span>03 — PLAY AGAIN</span><span className="hero-foot-mark">BUILT FOR THE REMATCH <b>✳</b></span></div>
     </section>
 
     <section className="game-section" id="games">
-      <div className="section-title-row"><div><span className="eyebrow">THE ARCADE · 50 GAMES</span><h2>Find your next <span>favourite.</span></h2></div><button className={`favorite-filter ${showFavorites ? "is-active" : ""}`} onClick={() => setShowFavorites(!showFavorites)}>♡ Favorites <b>{favorites.length}</b></button></div>
+      <div className="section-title-row"><div><span className="eyebrow">THE ARCADE · {GAMES.length} GAMES</span><h2>Find your next <span>favourite.</span></h2></div><button className={`favorite-filter ${showFavorites ? "is-active" : ""}`} onClick={() => setShowFavorites(!showFavorites)}>♡ Favorites <b>{favorites.length}</b></button></div>
       <div className="catalog-tools"><label className="search-field"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search games, sports, puzzles..." aria-label="Search games" /><kbd>/</kbd></label><div className="catalog-tools-right"><span className="view-label">VIEW</span>{(["2x2", "3x3", "List"] as ViewMode[]).map((option) => <button key={option} className={`view-button ${view === option ? "selected" : ""}`} onClick={() => setView(option)} aria-pressed={view === option}>{option === "List" ? "List" : option.replace("x", " × ")}</button>)}</div></div>
       <div className="category-row" role="tablist" aria-label="Game categories">{CATEGORIES.map((item) => <button key={item} role="tab" aria-selected={category === item} className={category === item ? "category-chip active" : "category-chip"} onClick={() => setCategory(item)}>{item}<span>{item === "All Games" ? GAMES.length : GAMES.filter((game) => game.category === item).length}</span></button>)}</div>
       <div className={`game-catalog view-${view.replace("x", "-")}`}>{filtered.map((game) => <article className={`game-card category-${game.category.replace(" ", "-").toLowerCase()}`} key={game.id}>
@@ -165,7 +167,7 @@ export default function ArcadePortal() {
         <div className="game-card-copy"><div className="game-card-heading"><span className="game-card-category">{game.category}{game.category === "3D Sports" ? " · 3D" : ""}</span><span className="game-card-count">#{String(game.id).padStart(2, "0")}</span></div><h3>{game.title}</h3><p>{game.description}</p><div className="game-card-bottom"><span className="game-objective">{game.objective}</span><button className="play-button" onClick={() => launch(game)}>Play Now <span>↗</span></button></div></div>
       </article>)}</div>
       {filtered.length === 0 && <div className="empty-results"><span>⌕</span><h3>No matching games</h3><p>Try a different title or category.</p><button onClick={() => { setSearch(""); setCategory("All Games"); setShowFavorites(false); }}>Clear filters</button></div>}
-      <div className="catalog-count">SHOWING <b>{filtered.length.toString().padStart(2, "0")}</b> OF 50 ORIGINAL GAMES</div>
+      <div className="catalog-count">SHOWING <b>{filtered.length.toString().padStart(2, "0")}</b> OF {GAMES.length} ORIGINAL GAMES</div>
     </section>
 
     <div className="ad-slot" aria-label="Advertisement"><span>ADVERTISEMENT</span><p>Space for a responsive, policy-compliant advertisement.</p></div>
@@ -183,7 +185,8 @@ export default function ArcadePortal() {
       <div className="arena-topbar"><button className="arena-back" onClick={closeArena}>← <span>Exit game</span></button><div className="arena-game-title"><span className="arena-kicker">GAMERKIE PRESENT · {active.category.toUpperCase()}</span><strong>{active.title}</strong></div><div className="arena-top-actions"><button onClick={toggleFullscreen} title="Toggle fullscreen">⛶ <span>Fullscreen</span></button><button onClick={() => setMuted(!muted)} title={muted ? "Turn sound on" : "Mute sound"}>{muted ? "◖" : "♫"}</button></div></div>
       <div className="arena-hud"><div className="score-pill"><span className="player-dot player-one" /> P1 <b>{score[0]}</b><span className="score-divider">—</span><b>{score[1]}</b> {mode === "AI" ? "AI" : "P2"} <span className="player-dot player-two" /></div><div className="arena-settings"><div className="mode-tabs"><button className={mode === "AI" ? "active" : ""} onClick={() => changeMode("AI")}>VS AI</button><button className={mode === "Local" ? "active" : ""} onClick={() => changeMode("Local")}>2 PLAYERS</button></div>{mode === "AI" && <select aria-label="AI difficulty" value={difficulty} onChange={(event) => setDifficulty(event.target.value as Difficulty)}><option>Easy</option><option>Medium</option><option>Hard</option></select>}</div></div>
       <div className="arena-stage">
-        {active.category === "3D Sports" ? <ThreeDArena key={`${active.id}-${mode}-${roundKey}`} game={active} actionVersion={actionVersion} actionPlayer={turn} ai={mode === "AI" && !result} difficulty={difficulty} onPoint={award} /> :
+        {active.slug === "skyline-sprint" ? <SkylineRunner key={`${active.id}-${roundKey}`} move={move} onEnd={setWinner} /> :
+          active.category === "3D Sports" ? <ThreeDArena key={`${active.id}-${mode}-${roundKey}`} game={active} actionVersion={actionVersion} actionPlayer={turn} ai={mode === "AI" && !result} difficulty={difficulty} onPoint={award} /> :
           isBoard(active.id) ? <TabletopArena key={`${active.id}-${mode}-${roundKey}`} game={active} ai={mode === "AI" && !result} difficulty={difficulty} onScore={award} onEnd={setWinner} /> :
           <ArcadeArena key={`${active.id}-${mode}-${roundKey}`} game={active} move={move} ai={mode === "AI" && !result} difficulty={difficulty} onScore={award} onEnd={setWinner} />}
         {result && <div className="arena-result"><div className="result-star">✦</div><span>ROUND COMPLETE</span><h2>{result}</h2><div className="result-actions"><button className="primary-button" onClick={() => launch(active)}>Play again ↻</button><button className="secondary-button" onClick={closeArena}>Back to games</button></div></div>}

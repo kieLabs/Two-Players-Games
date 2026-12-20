@@ -61,6 +61,7 @@ const entries: Omit<Game, "id">[] = [
   { slug: "color-match-rush", title: "Color Match Rush", category: "Puzzle", description: "Ignore the word when needed and judge the ink colour quickly.", objective: "Make the most correct calls.", icon: "◉", controls: "Tap MATCH or NO MATCH" },
   { slug: "gem-mancala-pit", title: "Gem Mancala Pit", category: "Puzzle", description: "Sow gems around the pits, capture the opposite row, and fill your store.", objective: "Collect the most gems in your store.", icon: "◇", controls: "Tap one of your pits" },
   { slug: "battleship-fleet-grid", title: "Battleship Fleet Grid", category: "Puzzle", description: "Scan the radar, call your shots, and locate the hidden fleet.", objective: "Sink every hidden ship first.", icon: "▦", controls: "Tap a radar square" },
+  { slug: "skyline-sprint", title: "Skyline Sprint", category: "Action", description: "Dash through a glowing city rail yard, weaving past trains and collecting power-ups.", objective: "Run as far as you can, collect coins, and beat your best distance.", icon: "↟", controls: "← → change lanes · ↑ jump · ↓ slide · Space use power" },
 ];
 
 export const GAMES: Game[] = entries.map((game, index) => ({ ...game, id: index + 1 }));
